@@ -1,0 +1,268 @@
+Started by user Arun Kumar Sekar
+Obtained Jenkinsfile from git https://github.com/Arun-Kumar-Sekar/Devops_Final_Project.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\Users\Arun Kumar\.jenkins\workspace\DevOps-Final-Project
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git.exe rev-parse --resolve-git-dir C:\Users\Arun Kumar\.jenkins\workspace\DevOps-Final-Project\.git # timeout=10
+Fetching changes from the remote Git repository
+ > git.exe config remote.origin.url https://github.com/Arun-Kumar-Sekar/Devops_Final_Project.git # timeout=10
+Fetching upstream changes from https://github.com/Arun-Kumar-Sekar/Devops_Final_Project.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.55.0.windows.5'
+ > git.exe fetch --tags --force --progress -- https://github.com/Arun-Kumar-Sekar/Devops_Final_Project.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision 799d94cdb7feedf02f6a5f34eb9e37212a858037 (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 799d94cdb7feedf02f6a5f34eb9e37212a858037 # timeout=10
+Commit message: "Add repository links to README"
+ > git.exe rev-list --no-walk 799d94cdb7feedf02f6a5f34eb9e37212a858037 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] fileExists
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] bat
+
+C:\Users\Arun Kumar\.jenkins\workspace\DevOps-Final-Project>docker build -t devops-sum "C:\Users\Arun Kumar\.jenkins\workspace\DevOps-Final-Project" 
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 313B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.0-alpine3.20
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 28B done
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/python:3.13.0-alpine3.20@sha256:fcbcbbecdeae71d3b77445d9144d1914df55110f825ab62b04a66c7c33c09373
+#5 resolve docker.io/library/python:3.13.0-alpine3.20@sha256:fcbcbbecdeae71d3b77445d9144d1914df55110f825ab62b04a66c7c33c09373 0.0s done
+#5 DONE 0.0s
+
+#6 [2/3] WORKDIR /app
+#6 CACHED
+
+#7 [3/3] COPY sum.py /app/
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:bcf9eaf386701d88ae91ef02f4ecaf04061d02f08bb4cc477d30d5a61c5a4a0a done
+#8 exporting config sha256:ac526a3e92ab135a15f20b9ccd9016e16a5743913171d7db637d90608216fd76 done
+#8 exporting attestation manifest sha256:31398675363b07684522055f7862496fd7977ad485cbac485f0af47ad2880e3c done
+#8 exporting manifest list sha256:f0622e56d084d103c2d5738327c54aa2647225055e0c005744f4e06381a39e02 done
+#8 naming to docker.io/library/devops-sum:latest done
+#8 unpacking to docker.io/library/devops-sum:latest done
+#8 DONE 0.1s
+[Pipeline] bat
+
+C:\Users\Arun Kumar\.jenkins\workspace\DevOps-Final-Project>docker image inspect --format "Image built: {{.Id}}" devops-sum 
+Image built: sha256:f0622e56d084d103c2d5738327c54aa2647225055e0c005744f4e06381a39e02
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Run)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] bat
+Did you forget the `def` keyword? WorkflowScript seems to be setting a field named CONTAINER_ID (to a value of type String) which could lead to memory leaks or other issues.
+[Pipeline] bat
+[Pipeline] echo
+Container is running: 90a2a60f37fadd2b30db80844fcae553ed5f1b353c3c578acaa89bd4ee72345d
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] readFile
+[Pipeline] bat
+[Pipeline] echo
+PASS: 5 + 10 = 15.0 (expected 15.0)
+[Pipeline] bat
+[Pipeline] echo
+PASS: 3.5 + 7.2 = 10.7 (expected 10.7)
+[Pipeline] bat
+[Pipeline] echo
+PASS: -2 + 4 = 2.0 (expected 2.0)
+[Pipeline] bat
+[Pipeline] echo
+PASS: 0 + 0 = 0.0 (expected 0.0)
+[Pipeline] bat
+[Pipeline] echo
+PASS: -3 + -7 = -10.0 (expected -10.0)
+[Pipeline] bat
+[Pipeline] echo
+PASS: 1.1 + 2.2 = 3.3000000000000003 (expected 3.3)
+[Pipeline] echo
+TEST SUMMARY
+PASS: 5 + 10 = 15.0 (expected 15.0)
+PASS: 3.5 + 7.2 = 10.7 (expected 10.7)
+PASS: -2 + 4 = 2.0 (expected 2.0)
+PASS: 0 + 0 = 0.0 (expected 0.0)
+PASS: -3 + -7 = -10.0 (expected -10.0)
+PASS: 1.1 + 2.2 = 3.3000000000000003 (expected 3.3)
+6/6 tests passed
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+[Pipeline] withCredentials
+Masking supported pattern matches of %DOCKERHUB_TOKEN%
+[Pipeline] {
+[Pipeline] bat
+Login Succeeded
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] bat
+
+C:\Users\Arun Kumar\.jenkins\workspace\DevOps-Final-Project>docker tag devops-sum sekararunkumar/devops-sum:latest 
+[Pipeline] bat
+
+C:\Users\Arun Kumar\.jenkins\workspace\DevOps-Final-Project>docker push sekararunkumar/devops-sum:latest 
+The push refers to repository [docker.io/sekararunkumar/devops-sum]
+da9db072f522: Waiting
+44136fa355b3: Waiting
+2abdda0d14e3: Waiting
+f3b000d045e4: Waiting
+44136fa355b3: Waiting
+2abdda0d14e3: Waiting
+f3b000d045e4: Waiting
+da9db072f522: Waiting
+44136fa355b3: Waiting
+2abdda0d14e3: Waiting
+f3b000d045e4: Waiting
+da9db072f522: Waiting
+da9db072f522: Waiting
+44136fa355b3: Waiting
+2abdda0d14e3: Waiting
+f3b000d045e4: Waiting
+f3b000d045e4: Waiting
+da9db072f522: Waiting
+44136fa355b3: Waiting
+2abdda0d14e3: Waiting
+da9db072f522: Waiting
+44136fa355b3: Waiting
+2abdda0d14e3: Waiting
+f3b000d045e4: Waiting
+44136fa355b3: Waiting
+2abdda0d14e3: Waiting
+f3b000d045e4: Waiting
+da9db072f522: Waiting
+da9db072f522: Waiting
+44136fa355b3: Waiting
+2abdda0d14e3: Waiting
+f3b000d045e4: Waiting
+44136fa355b3: Waiting
+2abdda0d14e3: Waiting
+f3b000d045e4: Waiting
+da9db072f522: Waiting
+44136fa355b3: Waiting
+2abdda0d14e3: Waiting
+f3b000d045e4: Waiting
+da9db072f522: Waiting
+f3b000d045e4: Waiting
+da9db072f522: Waiting
+f3b000d045e4: Mounted from library/python
+da9db072f522: Mounted from library/python
+cab9ad375d3d: Waiting
+25acfdd60196: Waiting
+cab9ad375d3d: Waiting
+25acfdd60196: Waiting
+cab9ad375d3d: Waiting
+25acfdd60196: Waiting
+cab9ad375d3d: Waiting
+25acfdd60196: Waiting
+cab9ad375d3d: Waiting
+25acfdd60196: Waiting
+44136fa355b3: Pushed
+8c3b3d47e708: Waiting
+344eac01092f: Waiting
+cab9ad375d3d: Mounted from library/python
+25acfdd60196: Mounted from library/python
+8c3b3d47e708: Waiting
+344eac01092f: Waiting
+2abdda0d14e3: Pushed
+8c3b3d47e708: Waiting
+344eac01092f: Waiting
+8c3b3d47e708: Pushed
+344eac01092f: Pushed
+latest: digest: sha256:f0622e56d084d103c2d5738327c54aa2647225055e0c005744f4e06381a39e02 size: 856
+[Pipeline] bat
+
+C:\Users\Arun Kumar\.jenkins\workspace\DevOps-Final-Project>docker buildx imagetools inspect sekararunkumar/devops-sum:latest 
+Name:      docker.io/sekararunkumar/devops-sum:latest
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:f0622e56d084d103c2d5738327c54aa2647225055e0c005744f4e06381a39e02
+           
+Manifests: 
+  Name:        docker.io/sekararunkumar/devops-sum:latest@sha256:bcf9eaf386701d88ae91ef02f4ecaf04061d02f08bb4cc477d30d5a61c5a4a0a
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        docker.io/sekararunkumar/devops-sum:latest@sha256:31398675363b07684522055f7862496fd7977ad485cbac485f0af47ad2880e3c
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:bcf9eaf386701d88ae91ef02f4ecaf04061d02f08bb4cc477d30d5a61c5a4a0a
+    vnd.docker.reference.type:   attestation-manifest
+Post stage
+[Pipeline] bat
+
+C:\Users\Arun Kumar\.jenkins\workspace\DevOps-Final-Project>docker logout 
+Removing login credentials for https://index.docker.io/v1/
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] bat
+
+C:\Users\Arun Kumar\.jenkins\workspace\DevOps-Final-Project>docker stop -t 2 90a2a60f37fadd2b30db80844fcae553ed5f1b353c3c578acaa89bd4ee72345d 
+90a2a60f37fadd2b30db80844fcae553ed5f1b353c3c578acaa89bd4ee72345d
+[Pipeline] bat
+
+C:\Users\Arun Kumar\.jenkins\workspace\DevOps-Final-Project>docker rm -f 90a2a60f37fadd2b30db80844fcae553ed5f1b353c3c578acaa89bd4ee72345d 
+90a2a60f37fadd2b30db80844fcae553ed5f1b353c3c578acaa89bd4ee72345d
+[Pipeline] echo
+Container stopped and removed
+[Pipeline] echo
+Final pipeline status: SUCCESS
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

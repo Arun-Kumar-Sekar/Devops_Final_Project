@@ -27,7 +27,7 @@ Post (always): stop and remove the container
 | `Dockerfile` | Builds the Python environment |
 | `Jenkinsfile` | Defines the pipeline |
 | `test_variables.txt` | Six test cases: first number, second number, expected sum |
-| `screenshots/` | Evidence of execution |
+| `screenshots/` | Evidence of execution (Jenkins console logs) |
 
 The `sys.exit(1)` in the `except` block is indented, unlike in the printed listing, so that valid inputs reach the calculation.
 
@@ -96,6 +96,15 @@ Output of `sum.py` inside the Docker container:
 | 1.1 2.2 | 3.3 | 3.3000000000000003 |
 
 Missing or non-numeric arguments print a French error message and return exit code 1.
+
+## Jenkins execution evidence
+
+| Build | Result | Console log |
+|---|---|---|
+| #2 | SUCCESS, 6/6 tests passed, image pushed | [jenkins-build-2.txt](screenshots/jenkins-build-2.txt) |
+| #3 | SUCCESS, 6/6 tests passed, image pushed | [jenkins-build-3.txt](screenshots/jenkins-build-3.txt) |
+
+Build #1 passed all six tests but failed in the Deploy stage, because DockerHub refused the push. The post section still stopped and removed the container.
 
 ## DockerHub deployment
 
